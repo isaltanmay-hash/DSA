@@ -11,27 +11,27 @@
 class Solution {
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
         ListNode dummy=new ListNode(-1);
-
-        ListNode t=dummy;
-        ListNode t1=list1;
-        ListNode t2=list2;
-
-        while(t1!=null && t2!=null){
-            if(t1.val<=t2.val){
-                t.next=t1;
-                t1=t1.next;
+        ListNode k=dummy;
+        ListNode i=list1;
+        ListNode j=list2;
+        
+        while(i!=null && j!=null){
+            if(i.val<j.val){
+                k.next=i;
+                k=k.next;
+                i=i.next;
             }
             else{
-                t.next=t2;
-                t2=t2.next;
+                k.next=j;
+                k=k.next;
+                j=j.next;
             }
-            t=t.next;
         }
-        if(t1==null){
-            t.next=t2;
+        if(i==null){
+            k.next=j;
         }
         else{
-            t.next=t1;
+            k.next=i;
         }
         return dummy.next;
     }
