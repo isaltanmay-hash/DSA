@@ -18,7 +18,7 @@ class Solution {
         }
         int i=0,j=al.size()-1;
         while(i<j){
-            if(al.get(i)==al.get(j)){
+            if(al.get(i).equals(al.get(j))){  //al.get(i).equals(al.get(j))  better option
                 i++;
                 j--;
             }
