@@ -10,26 +10,39 @@
  */
 class Solution {
     public ListNode reverseBetween(ListNode head, int left, int right) {
-        if(head.next==null)return head;
-        ArrayList<ListNode> al=new ArrayList<>();
-        for(ListNode temp=head;temp!=null;temp=temp.next){
-            al.add(temp);
+        ListNode dummy=new ListNode(-1);
+        dummy.next=head;
+        ListNode temp=dummy;
+        
+        for(int i=0;i<left-1;i++){
+            temp=temp.next;
         }
-        left=left-1;
-        right=right-1;
-        while(left<right){
-            ListNode temp=al.get(left);
-            al.set(left,al.get(right));
-            al.set(right,temp);
+        ListNode tail1=temp;
+        ListNode head2=temp.next;
+        
+        temp=dummy;
+        for(int i=0;i<right;i++){
+            temp=temp.next;
+        }
+        ListNode tail2=temp;
+        ListNode head3=temp.next;
+        tail2.next=null;
 
-            left++;
-            right--;
+        reverse(head2);
+        tail1.next=tail2;
+        head2.next=head3;
+        return dummy.next;
+    }
+    static void reverse(ListNode head){
+        ListNode pre=null;
+        ListNode curr=head;
+        ListNode forw=null;
+
+        while(curr!=null){
+            forw=curr.next;
+            curr.next=pre;
+            pre=curr;
+            curr=forw;
         }
-        for(int i=0;i<al.size()-1;i++){
-            al.get(i).next=al.get(i+1);
-        }
-        al.get(al.size()-2).next=al.get(al.size()-1);
-        al.get(al.size()-1).next=null;
-        return al.get(0);
     }
 }
